@@ -1,0 +1,214 @@
+/* Main Window Setup */
+QMainWindow {
+    background-color: #121212; /* Deeper dark for premium feel */
+}
+
+/* Global Widget Styling */
+QWidget {
+    color: #E0E0E0;
+    font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+}
+
+/* Input Field Styling */
+QLineEdit {
+    background-color: #1E1E1E;
+    border: 1px solid #333333;
+    border-radius: 12px; /* Smoother corners */
+    padding: 12px 16px;
+    font-size: 15px;
+    color: #FFFFFF;
+    selection-background-color: #6200EE;
+}
+
+QLineEdit:focus {
+    border: 2px solid #BB86FC; /* Neon purple accent for focus */
+    background-color: #252525;
+}
+
+/* Push Button Styling */
+QPushButton {
+    background-color: #BB86FC; /* Material Design Purple */
+    color: #000000; /* Dark text for high contrast on light purple */
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+QPushButton:hover {
+    background-color: #D7B7FD; /* Lighter purple on hover */
+}
+
+QPushButton:pressed {
+    background-color: #9965f4;
+    padding-top: 13px; /* Simple "press" animation effect */
+}
+
+/* List Widget Styling */
+QListWidget {
+    background-color: #1E1E1E;
+    border: 1px solid #333333;
+    border-radius: 16px;
+    outline: none; /* Remove dotted focus border */
+    padding: 8px;
+}
+
+/* List Item Styling */
+QListWidget::item {
+    background-color: #2C2C2C;
+    margin: 4px 8px; /* Floating item effect */
+    border-radius: 10px;
+    color: #E0E0E0;
+}
+
+QListWidget::item:hover {
+    background-color: #383838;
+    color: #BB86FC; /* Text turns accent color on hover */
+}
+
+QListWidget::item:selected {
+    background-color: #3700B3; /* Deep purple for selection */
+    border: 1px solid #BB86FC;
+    color: #FFFFFF;
+}
+
+/* Empty Message Label */
+QLabel#emptyLabel {
+    color: #666666;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    /* margin-top is handled by layout, but added for safety */
+    margin-top: 200px; 
+}
+
+/* ScrollBar Styling (The finishing touch for dark mode) */
+QScrollBar:vertical {
+    border: none;
+    background: #121212;
+    width: 8px;
+    margin: 0px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: #444444;
+    min-height: 30px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #BB86FC; /* Scrollbar glows on hover */
+}
+
+/* Stats Main Container */
+StatSection {
+    background-color: #1E1E1E;
+    border: 1px solid #333333;
+    border-radius: 16px;
+    padding: 15px; /* Added internal padding for a spacious look */
+}
+
+/* Primary Stat: Total Count */
+QLabel#totalCountLabel {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px; /* Gap between count and progress row */
+    letter-spacing: 0.5px;
+}
+
+/* Secondary Stat: Completion Label */
+QLabel#rateLabel {
+    color: #888888; /* Dimmed color for metadata */
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Progress Bar Implementation */
+QProgressBar#completionRateProgress {
+    background-color: #333333;
+    border: none;
+    height: 14px;
+    border-radius: 7px;
+    text-align: center;
+    color: transparent; /* Cleaner minimal look */
+}
+
+/* Progress Bar Filling (The Chunk) */
+QProgressBar#completionRateProgress::chunk {
+    /* Sophisticated neon purple gradient */
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, 
+                                      stop:0 #BB86FC, stop:1 #7C4DFF);
+    border-radius: 7px;
+}
+
+/* Hover Effect for the entire section */
+StatSection:hover {
+    border: 1px solid #444444;
+    background-color: #222222;
+}
+
+/* Container for each Todo Item */
+TodoItem {
+    background-color: #2C2C2C; /* Matches the item background in QListWidget */
+    border-radius: 10px;
+    padding:10px;
+}
+
+/* Task Title Label */
+QLabel#titleLabel {
+    color: #E0E0E0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Delete Button Styling */
+QPushButton#deleteBtn {
+    background-color: transparent;
+    color: #666666; /* Subtle color when idle */
+    border: 1px solid #444444;
+    border-radius: 15px; /* Circular button */
+    font-weight: bold;
+    font-size: 12px;
+    max-width: 20px;
+    max-height: 20px;
+}
+
+QPushButton#deleteBtn:hover {
+    background-color: #CF6679; /* Error/Red color for deletion */
+    color: #FFFFFF;
+    border: none;
+}
+
+QPushButton#deleteBtn:pressed {
+    background-color: #B00020;
+}
+
+/* Custom CheckBox Styling */
+QCheckBox#checkBox::indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #555555;
+    border-radius: 6px;
+    background-color: #1E1E1E;
+}
+
+QCheckBox#checkBox::indicator:hover {
+    border: 2px solid #BB86FC; /* Highlight border on hover */
+}
+
+QCheckBox#checkBox::indicator:checked {
+    background-color: #BB86FC; /* Primary accent color */
+    border: 2px solid #BB86FC;
+    /* You can use a checkmark image here if preferred:
+       image: url(:/icons/check.png); */
+}
+
+/* Style for when the task is completed (Controlled via Code/Property) */
+QLabel#titleLabel[completed="true"] {
+    color: #666666;
+    text-decoration: line-through;
+}
